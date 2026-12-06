@@ -13,7 +13,7 @@ android {
     }
 
     namespace = "com.story.note.holiday_calendar"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

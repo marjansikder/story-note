@@ -1,4 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:story_notes/providers/auth_provider.dart';
@@ -88,7 +91,27 @@ class _LoginScreen extends ConsumerWidget {
                             await ref
                                 .read(authServiceProvider)
                                 .signInWithGoogle();
-                          } catch (_) {
+                          } on FirebaseAuthException catch (e) {
+                            // Silently ignore user canceling the sign-in.
+                            if (e.code != 'ERROR_ABORTED_BY_USER') {
+                              debugPrint(
+                                  'Google sign-in failed: ${e.code} | ${e.message}');
+                              if (context.mounted) {
+                                Toast.showErrorToast('Sign-in failed!');
+                              }
+                            }
+                          } on GoogleSignInException catch (e) {
+                            debugPrint(
+                                'GoogleSignInException: ${e.code} | ${e.description}');
+                            if (!context.mounted) return;
+                            Toast.showErrorToast(
+                              e.code == GoogleSignInExceptionCode.canceled
+                                  ? 'Sign-in canceled'
+                                  : 'Sign-in failed!',
+                            );
+                          } catch (e, s) {
+                            debugPrint(
+                                'Sign-in failed: $e\nstackTrace: $s');
                             if (!context.mounted) return;
                             Toast.showErrorToast('Sign-in failed!');
                           }

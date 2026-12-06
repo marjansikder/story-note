@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' hide Badge;
+import 'package:material_ui/material_ui.dart' hide Badge;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:story_notes/screen/age_calculator/age_calculator_screen.dart';
 import 'package:story_notes/screen/notes/note_pad_screen.dart';

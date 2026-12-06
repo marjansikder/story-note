@@ -33,6 +33,9 @@
 			</array>
 		</dict>
 	</array>
+	<key>GIDClientID</key>
+	<!-- Copied from GoogleService-Info.plist key CLIENT_ID -->
+	<string>11608640547-3am0fcsg4l0f16rflkc4h76sgqtp3sml.apps.googleusercontent.com</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>

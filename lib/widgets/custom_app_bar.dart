@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:story_notes/utils/colors.dart';
 
 class CustomSearchAppBar extends StatefulWidget implements PreferredSizeWidget {
